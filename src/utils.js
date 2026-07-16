@@ -22,6 +22,11 @@ export const visuels = {
     },
 };
 
+/**
+ * 
+ * @param {*} fetchFn 
+ * @returns 
+ */
 export const datAPI = async (fetchFn = fetch) => {
     const toutesLesReponses = [];
     const tailleParPage = 100;
@@ -50,15 +55,16 @@ export const datAPI = async (fetchFn = fetch) => {
     return { results: toutesLesReponses };
 };
 
-// On permet de passer directement des données brutes pour éviter de dépendre de datAPI()
+/**
+ * 
+ * @param {*} donneesBrutes On permet de passer directement des données brutes pour éviter de dépendre de datAPI()
+ * @returns NB : nom_amenageur est le nom de l'opérateur (ex: "Freshmile"), pas un identifiant de station — plusieurs stations distinctes peuvent partager le même aménageur. On déduplique donc sur l'adresse, qui identifie une station physique unique.
+ */
 export const toutesLesDonnees = async (donneesBrutes) => {
     const donnees = donneesBrutes || await datAPI();
     const noDoublon = new Set();
     return donnees.results.filter((station) => {
-        // NB : nom_amenageur est le nom de l'opérateur (ex: "Freshmile"),
-        // pas un identifiant de station — plusieurs stations distinctes
-        // peuvent partager le même aménageur. On déduplique donc sur
-        // l'adresse, qui identifie une station physique unique.
+        
         const cleUnique = station.adresse_station?.trim();
         if (!cleUnique || noDoublon.has(cleUnique)) return false;
         noDoublon.add(cleUnique);

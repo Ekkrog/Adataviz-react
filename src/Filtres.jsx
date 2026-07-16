@@ -1,7 +1,5 @@
-import { useState } from "react";
 
-const Filtres = () => {
-    const [recherche, setRecherche] = useState("")
+const Filtres = ({recherche, setRecherche, puissance, setPuissance}) => {
 
     return (
         <section className="stations-droite">
@@ -15,7 +13,13 @@ const Filtres = () => {
                         value ={recherche}
                         onChange={(event) => setRecherche(event.target.value)}
                     />
-                    <select id="filtre-puissance">
+
+                    <select 
+                        id="filtre-puissance"
+                        value="puissance"
+                        onChange={(event) => setPuissance(event.target.value)}
+                    >
+
                         <option value="all">Toutes les puissances</option>
                         <option value="3.7">3.7 kW</option>
                         <option value="7.4">7.4 kW</option>

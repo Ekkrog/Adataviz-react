@@ -165,6 +165,16 @@ body {
   margin-bottom: 24px;
 }
 
+/* Ordre forcé : filtres toujours au-dessus de la liste des stations,
+   quel que soit l'ordre des éléments dans le JSX */
+.filtres {
+  order: 1;
+}
+
+.stations-liste {
+  order: 2;
+}
+
 .filtres {
   background: rgba(61, 139, 255, 0.14);
   backdrop-filter: blur(var(--glass-blur));
@@ -183,6 +193,15 @@ body {
 .filtres-gestion {
   display: flex;
   gap: 12px;
+}
+
+/* Ordre forcé : recherche avant le filtre de puissance */
+#recherche {
+  order: 1;
+}
+
+#filtre-puissance {
+  order: 2;
 }
 
 .filtres-gestion input,
