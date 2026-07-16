@@ -1,0 +1,67 @@
+export const visuels = {
+    totem: {
+        logo: "src/assets/etotem-logo.png",
+        photo: "src/assets/e-totem.jpg",
+    },
+    nge: {
+        logo: "src/assets/nge-logo.png",
+        photo: "src/assets/NGE.jpg",
+    },
+    nantes: {
+        logo: "src/assets/NM.svg.webp",
+        photo: "src/assets/NMGS.jpg",
+    },
+    nmgs: {
+        logo: "src/assets/NM.svg.webp",
+        photo: "src/assets/NMGS.jpg",
+    },
+
+    default: {
+        logo: "src/assets/logo.jpg",
+        photo: "src/assets/photo.jpg",
+    },
+};
+
+export const datAPI = async (fetchFn = fetch) => {
+    const toutesLesReponses = [];
+    const tailleParPage = 100;
+    let decalage = 0;
+    let total = Infinity;
+
+    while (decalage < total) {
+        const url = `https://data.paysdelaloire.fr/api/explore/v2.1/catalog/datasets/234400034_-bornes-de-recharge/records?select=nom_amenageur%2C%20adresse_station%2C%20horaires%2C%20nbre_pdc%2C%20tranche_puissance&limit=${tailleParPage}&offset=${decalage}&refine=condition_acces%3A%22Acc%C3%A8s%20libre%22&refine=horaires%3A%2224%2F7%22&refine=libelle_commune%3A%22Nantes%22`;
+
+        try {
+            // Utilise la fonction passée en paramètre
+            const result = await fetchFn(url);
+            const donnees = await result.json();
+
+            toutesLesReponses.push(...donnees.results);
+            total = donnees.total_count;
+            decalage += tailleParPage;
+        } catch (error) {
+            // Si une page échoue, on arrête la pagination mais on garde
+            // tout ce qui a déjà été récupéré au lieu de tout perdre
+            console.error("Erreur lors de la récupération d'une page de stations :", error);
+            break;
+        }
+    }
+
+    return { results: toutesLesReponses };
+};
+
+// On permet de passer directement des données brutes pour éviter de dépendre de datAPI()
+export const toutesLesDonnees = async (donneesBrutes) => {
+    const donnees = donneesBrutes || await datAPI();
+    const noDoublon = new Set();
+    return donnees.results.filter((station) => {
+        // NB : nom_amenageur est le nom de l'opérateur (ex: "Freshmile"),
+        // pas un identifiant de station — plusieurs stations distinctes
+        // peuvent partager le même aménageur. On déduplique donc sur
+        // l'adresse, qui identifie une station physique unique.
+        const cleUnique = station.adresse_station?.trim();
+        if (!cleUnique || noDoublon.has(cleUnique)) return false;
+        noDoublon.add(cleUnique);
+        return true;
+    });
+};

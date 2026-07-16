@@ -1,0 +1,324 @@
+/* ==========================================================================
+   1. VARIABLES & PALETTE DE COULEURS
+   ========================================================================== */
+:root {
+  --gradient-page: linear-gradient(135deg, #0A1F8F 0%, #7A1FD6 45%, #C21FA8 100%);
+  --gradient-panel: linear-gradient(135deg, #6D1FD6 0%, #3F1F9E 100%);
+
+  --accent-blue: #3D8BFF;
+  --accent-pink: #FF3FB0;
+  --accent-green: #39FF14;
+  --accent-yellow: #FFE600;
+
+  --text-main: #F5F5F5;
+  --text-secondary: #C4C7D2;
+  --radius: 18px;
+
+  /* Effet verre (glassmorphism) */
+  --glass-blur: 18px;
+  --glass-border: rgba(255, 63, 176, 0.28);
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+  --glass-glow: 0 0 28px rgba(61, 139, 255, 0.25), 0 0 42px rgba(255, 63, 176, 0.18);
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+body {
+  background: var(--gradient-page) fixed;
+  color: var(--text-main);
+  padding: 20px;
+  min-height: 100vh;
+}
+
+/* Chaque section pleine largeur est recentrée, faute de <div className="main-container"> dans main.jsx */
+.header,
+.main-station,
+.stations-droite,
+.Stations,
+.carte-incrustation {
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ==========================================================================
+   2. EN-TÊTE
+   ========================================================================== */
+.header {
+  background: rgba(36, 41, 79, 0.45);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  box-shadow: var(--glass-shadow), var(--glass-glow), var(--glass-highlight);
+  padding: 20px 30px;
+  margin-bottom: 24px;
+}
+
+.header h1 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #D8E8FF;
+  text-transform: uppercase;
+}
+
+.sous-titre {
+  margin-top: 8px;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   3. PANNEAU DÉTAILS (Details.jsx)
+   ========================================================================== */
+.main-station {
+  background: linear-gradient(135deg, rgba(109, 31, 214, 0.5) 0%, rgba(63, 31, 158, 0.45) 100%);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  box-shadow: var(--glass-shadow), var(--glass-glow), var(--glass-highlight);
+  padding: 25px;
+  margin-bottom: 24px;
+}
+
+.main-station h2 {
+  font-size: 1.5rem;
+  margin-bottom: 20px;
+}
+
+/* Zone des visuels (#visuels) — prête pour accueillir img.img-photo / img.img-logo */
+.visuels-station {
+  position: relative;
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  min-height: 80px;
+  margin-bottom: 20px;
+}
+
+.img-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.img-logo {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  width: 18%;
+  max-width: 72px;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  background-color: rgba(20, 20, 25, 0.7);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  padding: 8px;
+  border-radius: 10px;
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+}
+
+.main-station p {
+  margin-bottom: 12px;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: #e2e0eb;
+}
+
+.main-station p strong {
+  color: var(--accent-blue);
+}
+
+/* ==========================================================================
+   4. GRILLE DE STATIONS (Stations.jsx)
+   ========================================================================== */
+.Stations {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.Stations .carte {
+  flex: 1 1 260px;
+}
+
+/* ==========================================================================
+   5. PANNEAU DROITE — FILTRES & LISTE (Filtres.jsx)
+   ========================================================================== */
+.stations-droite {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-height: 540px;
+  margin-bottom: 24px;
+}
+
+.filtres {
+  background: rgba(61, 139, 255, 0.14);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  box-shadow: var(--glass-shadow), var(--glass-glow), var(--glass-highlight);
+  padding: 20px;
+}
+
+.filtres h2 {
+  font-size: 1.1rem;
+  margin-bottom: 12px;
+}
+
+.filtres-gestion {
+  display: flex;
+  gap: 12px;
+}
+
+.filtres-gestion input,
+.filtres-gestion select,
+#recherche,
+#filtre-puissance {
+  flex: 1;
+  padding: 12px;
+  background: rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  color: white;
+  outline: none;
+}
+
+.filtres-gestion input:focus,
+.filtres-gestion select:focus,
+#recherche:focus,
+#filtre-puissance:focus {
+  border-color: var(--accent-blue);
+}
+
+#compteur-resultats {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  padding: 4px 4px 0;
+}
+
+/* Liste déroulante interne */
+.stations-liste {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+  flex-grow: 1;
+  overflow-y: auto;
+  padding-right: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ==========================================================================
+   6. CARTES (communes à Stations.jsx et Filtres.jsx)
+   ========================================================================== */
+.carte {
+  background: rgba(31, 32, 37, 0.45);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-highlight);
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  border-left: 5px solid transparent;
+}
+
+.carte:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: var(--glass-glow);
+}
+
+.carte h3 {
+  font-size: 1.05rem;
+  margin-bottom: 4px;
+}
+
+.carte p {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+}
+
+.badge-puissance {
+  display: inline-block;
+  background-color: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  color: var(--accent-blue);
+  font-weight: 600;
+}
+
+/* Protection : si des images apparaissent par erreur dans la liste de droite */
+.stations-liste img {
+  display: none !important;
+}
+
+/* ==========================================================================
+   7. BORDURES NÉONS
+   ========================================================================== */
+.bord, .bord-0 { border-left-color: var(--accent-pink); }
+.bord:hover, .bord-0:hover { box-shadow: var(--glass-glow), 0 0 16px rgba(255, 63, 176, 0.4); }
+
+.bord-1 { border-left-color: var(--accent-green); }
+.bord-1:hover { box-shadow: var(--glass-glow), 0 0 16px rgba(57, 255, 20, 0.35); }
+
+.bord-2 { border-left-color: var(--accent-yellow); }
+.bord-2:hover { box-shadow: var(--glass-glow), 0 0 16px rgba(255, 230, 0, 0.35); }
+
+/* ==========================================================================
+   8. CARTOGRAPHIE (Footer.jsx : .carte-incrustation.glass-panel)
+   ========================================================================== */
+.carte-incrustation.glass-panel {
+  width: 100%;
+  height: 380px;
+  overflow: hidden;
+  border-radius: var(--radius);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+
+.carte-incrustation iframe {
+  width: 100%;
+  height: 100%;
+}
+
+/* ==========================================================================
+   9. ACCESSIBILITÉ & RESPONSIVE
+   ========================================================================== */
+:focus-visible {
+  outline: 2px solid var(--accent-blue);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carte {
+    transition: none;
+  }
+}
+
+@media (max-width: 950px) {
+  .stations-droite { max-height: 450px; }
+  .visuels-station { min-height: 140px; }
+}
