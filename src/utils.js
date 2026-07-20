@@ -24,8 +24,8 @@ export const visuels = {
 
 /**
  * 
- * @param {*} fetchFn 
- * @returns 
+ * @param {()} fetchFn : lance une requête de données sur une BDD
+ * @returns {{results: {}[]}} retourne un objet d'objets de tableaux des données récupérées
  */
 export const datAPI = async (fetchFn = fetch) => {
     const toutesLesReponses = [];
