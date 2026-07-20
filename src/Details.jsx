@@ -1,5 +1,10 @@
 import { visuels } from './utils.js';
 
+/**
+ * 
+ * @param {*} param0 
+ * @returns 
+ */
 const Details = ({station}) => {
 
     if (!station) {

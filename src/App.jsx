@@ -29,8 +29,9 @@ const url = `https://data.paysdelaloire.fr/api/explore/v2.1/catalog/datasets/234
 
 /**
  * 
- * @param {*} saisie dans la barre de recherche
- * @param {*} liste met à jour la liste des stations
+ * @param {string} saisie dans la barre de recherche
+ * @param {} selection
+ * @param {{}[]} liste met à jour la liste des stations
  * @returns 
  */
   const filtrerStations = (saisie, selection, liste = []) => {

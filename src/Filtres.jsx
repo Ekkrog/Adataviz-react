@@ -1,4 +1,9 @@
-
+/**
+ * 
+ * @param {string} recherche
+ * @param {string} setRecherche
+ * @returns 
+ */
 const Filtres = ({recherche, setRecherche, puissance, setPuissance}) => {
 
     return (
