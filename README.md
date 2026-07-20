@@ -4,7 +4,14 @@
 
 ## comment ca se passe ? 
 
+
+
 ### Comme on le lance ? 
+
+ - Npm run dev : 
+ - Cliquer sur "Suivre le lien" : http://localhost:5173/
+
+
 
 
 This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.

@@ -2,8 +2,8 @@ import { visuels } from './utils.js';
 
 /**
  * 
- * @param {*} param0 
- * @returns 
+ * @param {{}} station : affiche l'architecture de details station et affiche les caractéristiques lorsqu'une station est selectionnée
+ * @returns
  */
 const Details = ({station}) => {
 

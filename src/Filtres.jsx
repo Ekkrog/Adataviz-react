@@ -1,10 +1,11 @@
 /**
  * 
- * @param {string} recherche
- * @param {string} setRecherche
+ * @param {string} recherche : valeur saisie dans la barre de recherche pour filtrer par nom ou adresse 
+ * @param {()} setRecherche : setter permettant de maj la valeur recherche 
+ * @param {()} setPuissance : setter permettant de mal la tranche de puissance 
  * @returns 
  */
-const Filtres = ({recherche, setRecherche, puissance, setPuissance}) => {
+const Filtres = ({recherche, setRecherche, setPuissance}) => {
 
     return (
         <section className="stations-droite">

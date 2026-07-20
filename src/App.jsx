@@ -30,7 +30,7 @@ const url = `https://data.paysdelaloire.fr/api/explore/v2.1/catalog/datasets/234
 /**
  * 
  * @param {string} saisie dans la barre de recherche
- * @param {} selection
+ * @param {string} selection d'une tranche de puissance
  * @param {{}[]} liste met à jour la liste des stations
  * @returns 
  */
@@ -45,6 +45,7 @@ const url = `https://data.paysdelaloire.fr/api/explore/v2.1/catalog/datasets/234
    })
   }
 
+
   const [stationsFiltrees, setStationsFiltrees] = useState([])
 
   useEffect(() => {
@@ -55,7 +56,7 @@ const url = `https://data.paysdelaloire.fr/api/explore/v2.1/catalog/datasets/234
     <>
         <Header />
         <Details station={stationSelect} />
-        <Filtres recherche={recherche} setRecherche={setRecherche} puissance={puissance} setPuissance={setPuissance}/>
+        <Filtres recherche={recherche} setRecherche={setRecherche} setPuissance={setPuissance}/>
         <Stations stations={stationsFiltrees} setStationSelect={setStationSelect}/>
         <Footer />
     </>
