@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react"
-import { toutesLesDonnees, visuels } from "./utils.js"
+import { toutesLesDonnees, correspondPuissance } from "./utils.js"
 
 import Header from './Header.jsx'
 import Details from './Details.jsx'
@@ -15,7 +15,7 @@ const url = `https://data.paysdelaloire.fr/api/explore/v2.1/catalog/datasets/234
 ?`
 
   const [data, setData] = useState([])
-  const [stationSelect, setStationSelect] = useState({})
+  const [stationSelect, setStationSelect] = useState(null)
   const [recherche, setRecherche] = useState("")
   const [puissance, setPuissance] = useState("all")
 
@@ -40,7 +40,7 @@ const url = `https://data.paysdelaloire.fr/api/explore/v2.1/catalog/datasets/234
     const nom = (station.nom_amenageur || "").toLowerCase()
     const adresse = (station.adresse_station || "").toLowerCase()
 
-    return (nom.includes(saisieNormalisee) || adresse.includes(saisieNormalisee)) && (selection === "all" || station.tranche_puissance === selection)
+    return (nom.includes(saisieNormalisee) || adresse.includes(saisieNormalisee)) && correspondPuissance(station.tranche_puissance, selection)
    })
   }
 

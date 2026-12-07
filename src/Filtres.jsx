@@ -16,15 +16,15 @@ const Filtres = ({recherche, setRecherche, puissance, setPuissance}) => {
 
                     <select 
                         id="filtre-puissance"
-                        value="puissance"
+                        value={puissance}
                         onChange={(event) => setPuissance(event.target.value)}
                     >
 
                         <option value="all">Toutes les puissances</option>
-                        <option value="3.7">3.7 kW</option>
-                        <option value="7.4">7.4 kW</option>
-                        <option value="22">22 kW</option>
-                        <option value="50">50 kW+</option>
+                        <option value="lente">Jusqu'à 3,7 kW</option>
+                        <option value="normale">3,7 à 7,4 kW</option>
+                        <option value="acceleree">7,4 à 49 kW</option>
+                        <option value="rapide">50 kW et plus</option>
                     </select>
                 </div>
             </div>
