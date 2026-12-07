@@ -1,16 +1,49 @@
-# React + Vite
+# Adataviz — bornes de recharge à Nantes
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Application React qui affiche les bornes de recharge pour véhicules électriques de Nantes, en accès libre et ouvertes 24 h/24, à partir des données ouvertes de la Région Pays de la Loire. Projet réalisé à Ada Tech School pour travailler React (composants, props, état) et la consommation d'une API publique.
 
-Currently, two official plugins are available:
+## Fonctionnalités
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Chargement des stations depuis l'API open data, avec pagination automatique (100 résultats par page jusqu'au total).
+- Dédoublonnage des stations par adresse, car plusieurs stations peuvent partager le même aménageur.
+- Recherche par nom d'aménageur ou par adresse.
+- Filtre par tranche de puissance (3,7 kW, 7,4 kW, 22 kW, 50 kW et plus).
+- Fiche détaillée de la station sélectionnée : aménageur, adresse, horaires, nombre de points de charge, puissance, avec le logo et une photo de l'opérateur.
 
-## React Compiler
+## Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React 19 et Vite
+- Oxlint pour l'analyse du code
+- API : [Open data Pays de la Loire — bornes de recharge](https://data.paysdelaloire.fr/explore/dataset/234400034_-bornes-de-recharge/)
 
-## Expanding the Oxlint configuration
+## Organisation du code
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+| Fichier | Rôle |
+|---|---|
+| `src/App.jsx` | État de l'application (données, recherche, filtre, station sélectionnée) et filtrage |
+| `src/utils.js` | Appel paginé à l'API, dédoublonnage, visuels par aménageur |
+| `src/Filtres.jsx` | Barre de recherche et sélecteur de puissance |
+| `src/Stations.jsx` | Liste des stations sous forme de cartes cliquables |
+| `src/Details.jsx` | Fiche de la station sélectionnée |
+| `src/Header.jsx`, `src/Footer.jsx` | En-tête et pied de page |
+
+## Lancer le projet
+
+Prérequis : Node.js (version LTS).
+
+```bash
+git clone https://github.com/Ekkrog/Adataviz-react.git
+cd Adataviz-react
+npm install
+npm run dev
+```
+
+L'application est accessible sur l'adresse affichée par Vite (en général `http://localhost:5173`).
+
+## Commandes
+
+| Commande | Effet |
+|---|---|
+| `npm run dev` | Serveur de développement |
+| `npm run build` | Version de production |
+| `npm run lint` | Analyse du code avec Oxlint |
