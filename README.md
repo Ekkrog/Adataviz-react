@@ -7,7 +7,7 @@ Application React qui affiche les bornes de recharge pour véhicules électrique
 - Chargement des stations depuis l'API open data, avec pagination automatique (100 résultats par page jusqu'au total).
 - Dédoublonnage des stations par adresse, car plusieurs stations peuvent partager le même aménageur.
 - Recherche par nom d'aménageur ou par adresse.
-- Filtre par tranche de puissance (3,7 kW, 7,4 kW, 22 kW, 50 kW et plus).
+- Filtre par tranche de puissance (jusqu'à 3,7 kW, 3,7 à 7,4 kW, 7,4 à 49 kW, 50 kW et plus). La puissance renvoyée par l'API est convertie en nombre, car son format varie (`22`, `22.0`, `22.08`…).
 - Fiche détaillée de la station sélectionnée : aménageur, adresse, horaires, nombre de points de charge, puissance, avec le logo et une photo de l'opérateur.
 
 ## Stack

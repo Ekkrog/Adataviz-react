@@ -71,3 +71,26 @@ export const toutesLesDonnees = async (donneesBrutes) => {
         return true;
     });
 };
+/**
+ * Indique si la puissance d'une station appartient à la tranche choisie dans le filtre.
+ * L'API renvoie la puissance sous forme de texte, avec des formats variés ("22", "22.0", "22.08", "7.36"…) :
+ * on la convertit donc en nombre avant de la comparer à des intervalles.
+ * Une puissance absente ou à 0 n'apparaît que dans "Toutes les puissances".
+ * @param {string} valeur tranche_puissance de la station
+ * @param {string} tranche "all", "lente", "normale", "acceleree" ou "rapide"
+ * @returns {boolean}
+ */
+export const correspondPuissance = (valeur, tranche) => {
+    if (tranche === "all") return true;
+
+    const kw = parseFloat(valeur);
+    if (!kw) return false;
+
+    switch (tranche) {
+        case "lente": return kw <= 3.7;
+        case "normale": return kw > 3.7 && kw <= 7.4;
+        case "acceleree": return kw > 7.4 && kw < 50;
+        case "rapide": return kw >= 50;
+        default: return false;
+    }
+};
